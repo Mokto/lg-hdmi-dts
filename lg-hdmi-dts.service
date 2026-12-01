@@ -1,0 +1,9 @@
+[Unit]
+Description=DTS HDMI to eARC passthrough for LG C1
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python -Bu /var/lib/webosbrew/lg-hdmi-dts/lg-hdmi-dts.py serve
+ExecStopPost=/usr/bin/python -Bu /var/lib/webosbrew/lg-hdmi-dts/lg-hdmi-dts.py restore
+TimeoutStopSec=75s
+Restart=no
