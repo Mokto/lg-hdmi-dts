@@ -151,7 +151,7 @@ def arc():
 
 def receiver_ok(info):
     codecs = {v.get('audioCodingType') for v in info.get('advancedEarcCapability', [])}
-    return info.get('arcActivation') == 'eARC' and {'DTS', 'DTSHD'} <= codecs
+    return info.get('arcActivation') == 'eARC' and bool({'DTS', 'DTSHD'} & codecs)
 
 
 def ready(port):
@@ -283,6 +283,14 @@ class Route(object):
         if self.arm is not None and not self.kind and now > self.arm + 0.8:
             self.arm = None
         if not self.kind:
+            if 7 in self.formats and fields(HDMI).get(b'Det. DTS mode') == b'1' and self.output.read() in FALLBACK:
+                own_force(2)
+                self.kind, self.held, self.late = 'core', now, True
+                print('HDMI %d: DTS core (status)' % self.socket)
+                own_core(self.output)
+                unblock(self.port)
+                start_inputctrl(48000)
+                return True
             return not self.closed48 or now <= self.clock48 + 1
         if self.kind == 'hd' and not self.confirmed and now > self.held + 1.5:
             return False
@@ -294,7 +302,9 @@ class Route(object):
                 out = self.output.read()
             if out != CORE:
                 return self.late and out in FALLBACK and self.routes < 3
-            if self.late and now > self.held + 1.5 and self.starts < 3 and start_inputctrl(48000):
+            if self.late and self.unblocks < 3 and unblock(self.port):
+                self.unblocks += 1
+            if self.late and self.starts < 3 and start_inputctrl(48000):
                 self.starts += 1
         elif out == HBR:
             if self.reports and self.unblocks < 3 and unblock(self.port):
@@ -324,6 +334,8 @@ class Route(object):
                 self.reports += 1
             return True
         if self.kind == 'core':
+            if now - self.held < 2.0:
+                return True
             return not (close or event == b'Fs' and value != 48000 or event == b'type' and value != 4)
         if close:
             if self.arm is not None and 0 <= stamp - self.arm <= 0.8:
@@ -373,7 +385,7 @@ def run():
                     route = None
                 if not route and socket is not None:
                     port = PORTS[socket]
-                    if linked(port) and output.read() == PCM and ready(port) and mixer(GRAPH) == CONNECT and receiver_ok(arc()):
+                    if linked(port) and output.read() in FALLBACK and (ready(port) or fields(HDMI).get(b'Det. DTS mode') == b'1') and mixer(GRAPH) == CONNECT and receiver_ok(arc()):
                         address, formats = edid(port)
                         if address == socket * 4096 and formats & {7, 11}:
                             route = Route(socket, output, pipeline(), formats)
