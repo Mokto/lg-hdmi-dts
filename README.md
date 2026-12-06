@@ -5,8 +5,10 @@ Experimental DTS, DTS-HD Master Audio and DTS:X passthrough from an HDMI source 
 ## Compatibility
 
 - **TV:** Rooted LG C1 with Homebrew Channel and working root SSH. The current profile is firmware **03.53.45** only and requires matching stock files. `check` is read-only and refuses unsupported builds. Do not bypass a failed check.
-- **Receiver:** Connect an eARC receiver or soundbar that advertises both DTS and DTS-HD to **HDMI 2**. Connect the source to another HDMI input. On the TV, turn on **eARC Support** and set **Digital Sound Output** to **Pass Through**. Enable bitstream passthrough on the source. Kodi, ADB and network debugging are not required.
+- **Receiver:** Connect an eARC receiver or soundbar that advertises DTS (and optionally DTS-HD) to **HDMI 2**, ensuring bitstream/DTS Core passthrough is enabled on your source device. Connect the source to another HDMI input. On the TV, turn on **eARC Support** and set **Digital Sound Output** to **Pass Through**. Kodi, ADB and network debugging are not required.
 - **Verified so far:** Playback on **HDMI 1** of an OLED55C14LB with a Shield and Sony STR-DN1080. The watcher also follows HDMI 3 and 4, but DTS advertisement and playback on those ports are unverified. Full-length playback, pause and seek, direct format switches and startup after reboot are not yet verified.
+- **DTS-only & input-switch recovery (`dts-core-support`):** Supports standard 5.1 DTS eARC receivers (such as Sonos Arc), tracks hardware `Det. DTS mode` status for stream detection, and restores DTS Core passthrough after HDMI input switching.
+
 
 ## Check and install
 
@@ -35,7 +37,7 @@ Experimental DTS, DTS-HD Master Audio and DTS:X passthrough from an HDMI source 
    python -B lg-hdmi-dts.py status
    ```
 
-Select the HDMI source and let it go idle before testing a DTS title. Allow about 20–30 seconds for the TV to update its HDMI audio advertisement. Run `status` again: expect `ActiveState=active`, all three files mounted, and `hdmi1_dts=True` and `hdmi1_dtshd=True` when testing HDMI 1. An active service with no mounts can mean it is waiting for a compatible eARC receiver. Check the codec on the receiver itself; the TV's status does not prove that DTS playback works.
+Select the HDMI source and let it go idle before testing a DTS title. Allow about 20–30 seconds for the TV to update its HDMI audio advertisement. Run `status` again: expect `ActiveState=active`, all three files mounted, and `hdmi1_dts=True`  (and `hdmi1_dtshd=True` if DTS-HD is supported) when testing HDMI 1. An active service with no mounts can mean it is waiting for a compatible eARC receiver. Check the codec on the receiver itself; the TV's status does not prove that DTS playback works.
 
 ## Turn off or remove
 
