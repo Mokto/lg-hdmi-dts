@@ -7,7 +7,7 @@ Experimental DTS, DTS-HD Master Audio and DTS:X passthrough from an HDMI source 
 - **TV:** Rooted LG C1 with Homebrew Channel and working root SSH. The current profile is firmware **03.53.45** only and requires matching stock files. `check` is read-only and refuses unsupported builds. Do not bypass a failed check.
 - **Receiver:** Connect an eARC receiver or soundbar that advertises DTS (and optionally DTS-HD) to **HDMI 2**, ensuring bitstream/DTS Core passthrough is enabled on your source device. Connect the source to another HDMI input. On the TV, turn on **eARC Support** and set **Digital Sound Output** to **Pass Through**. Kodi, ADB and network debugging are not required.
 - **Verified so far:** Playback on **HDMI 1** of an OLED55C14LB with a Shield and Sony STR-DN1080. The watcher also follows HDMI 3 and 4, but DTS advertisement and playback on those ports are unverified. Full-length playback, pause and seek, direct format switches and startup after reboot are not yet verified.
-- **DTS-only & input-switch recovery (`dts-core-support`):** Supports standard 5.1 DTS eARC receivers (such as Sonos Arc), tracks hardware `Det. DTS mode` status for stream detection, and restores DTS Core passthrough after HDMI input switching.
+- **DTS-only & input-switch recovery:** Supports standard 5.1 DTS eARC receivers (such as Sonos Arc), tracks hardware `Det. DTS mode` status for stream detection, and restores DTS Core passthrough after HDMI input switching.
 
 
 ## Check and install
