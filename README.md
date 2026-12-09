@@ -53,7 +53,8 @@ No LG firmware binaries are distributed. Patched copies are generated in `/run` 
 
 [kmod/dts_route](kmod/dts_route/README.md) is an optional kernel module that does the watcher's DTS routing inside the
 TV's kernel, in step with LG's own type readers. It keeps this project's three patches and replaces only the watcher. On
-a C1 03.53.45 with an eARC receiver it played DTS-HD MA and DTS:X losslessly, and plain DTS, with Dolby untouched. It also
+a C1 03.53.45 with an eARC receiver it picks the route per stream: DTS-HD MA and DTS:X played losslessly as HBR, plain DTS
+with the compressed label, and Dolby and PCM were untouched (TV run 2026-12-08). It also
 covers two failures seen with the HDMI route: libumi switching the eARC output to mixing (`mo 1`) about 1.5 s into a
 DTS-HD stream, and a DTS-HD start landing inside the ahdmi deferral window. It is loaded by hand for now
 (`kmod/dts_route/tv/dts_route_tv.sh`); see its [design notes](kmod/dts_route/docs/DESIGN.md).

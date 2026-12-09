@@ -13,9 +13,11 @@ the kmsg watcher for DTS.
 > earc_route), unlike the rest of lg-hdmi-dts (GPL-3.0); `tv/patches_only.py` is GPL-3.0-or-later. Commands below
 > run from this directory.
 
-> **Status: experimental.** Tested on one C1 (03.53.45) with one eARC receiver: DTS-HD MA and DTS:X lossless, plain
-> DTS, Dolby untouched. Other receivers are untested. Any other firmware is refused at load time. The module patches
-> the running kernel; a reboot always removes it. Use at your own risk.
+> **Status: experimental, TV-tested.** On a C1 (OLED55C1PUB, 03.53.45) with one eARC receiver that decodes DTS-HD
+> (2026-12-08, in the per-stream mode): DTS-HD MA 5.1 and DTS:X 7.1 passed as HBR and played losslessly (27 DTS-HD
+> starts, no worker abort or error); plain DTS played with the compressed label; Dolby (TrueHD Atmos, DD+, AC-3) and
+> PCM were untouched. Other receivers are untested. Any other firmware is refused at load time. The module patches the
+> running kernel; a reboot always removes it. Use at your own risk.
 
 ## Requirements
 
